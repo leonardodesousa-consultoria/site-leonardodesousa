@@ -57,7 +57,7 @@ Consultores de valores mobiliários autorizados, pessoas ou empresas, aparecem n
 
 ## Como eu trabalho
 
-Trabalho como consultor patrimonial independente. A remuneração é um fee fixo anual, pago pelo cliente, sem comissão de produto. Os investimentos continuam na instituição que o cliente escolher, e o plano vem antes da carteira. O passo a passo está no [método](/metodo).
+Trabalho como consultor patrimonial independente. A remuneração é uma taxa anual, escrita no contrato. Os investimentos continuam na instituição que o cliente escolher, e o plano vem antes da carteira. O passo a passo está no [método](/metodo).
 
 ## Perguntas frequentes
 
