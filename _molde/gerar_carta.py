@@ -277,7 +277,7 @@ def schema(meta, url, faq):
         "author": {"@type": "Person", "@id": PERSON_ID, "name": "Leonardo Sousa",
                    "jobTitle": "Consultor Patrimonial", "url": DOMINIO + "/sobre"},
         "publisher": {"@type": "Organization", "@id": ORG_ID,
-                      "name": "Leonardo Sousa - Consultoria Patrimonial Independente",
+                      "name": "Leonardo Sousa - Consultoria Patrimonial",
                       "logo": {"@type": "ImageObject", "url": DOMINIO + "/favicon.png"}},
         "isPartOf": {"@type": "Blog", "name": "Cartas de Vida e Patrimônio", "url": DOMINIO + "/cartas"},
     }, {
@@ -381,7 +381,7 @@ def montar(meta, corpo, faq):
   <img src="/foto-leo.webp" alt="Leonardo Sousa" width="64" height="64" loading="lazy">
   <div>
     <p class="nm">Leonardo Sousa</p>
-    <p>Consultor patrimonial independente, com taxa anual escrita no contrato. Certificações CPA, C-Pro R e C-Pro I da ANBIMA. <a href="/sobre">Conheça a formação e o método</a>.</p>
+    <p>Consultor patrimonial, com taxa anual escrita no contrato. Certificações CPA, C-Pro R e C-Pro I da ANBIMA. <a href="/sobre">Conheça a formação e o método</a>.</p>
   </div>
 </aside>
 <div style="margin-top:2.4em">
