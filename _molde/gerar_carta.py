@@ -194,7 +194,7 @@ def molde(nome):
 def pagina_carta(slug, titulo_html, titulo_pag, desc, tema, resumo_html, by, capa, corpo, dados, og):
     """Uma carta inteira. Serve a carta nova (montar) e a conversão das já publicadas."""
     receber = inscricao.bloco(origem=f"carta:{slug}", kicker="", titulo="Receba a próxima carta",
-                              apoio="Uma carta por semana, no seu e-mail.")
+                              apoio="As próximas cartas, no seu e-mail.")
     main = f"""<article id="topo">
 <header class="art-t"><div class="cx">
   <a class="volta" href="/cartas">Cartas de Vida e Patrimônio</a>
