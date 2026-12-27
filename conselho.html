@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conselho Patrimonial da Família | Leonardo Sousa</title>
-<meta name="description" content="Mapa Inteiro, Carta do Conselho e decisão registrada para famílias com R$ 500 mil ou mais em investimentos e previdência. Fee de 1% ao ano sobre investimentos e previdência.">
+<meta name="description" content="Mapa Inteiro, Carta do Conselho e decisão registrada para famílias com R$ 500 mil ou mais em investimentos e previdência. Fee de 0,08% ao mês, o equivalente a 1% ao ano, sobre investimentos e previdência.">
 <link rel="canonical" href="https://leonardodesousa.com.br/conselho">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -60,6 +60,13 @@ h3{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.2;lette
 /* 1a tela */
 .hero{padding:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(10px,2svh,20px);padding:clamp(12px,2.2svh,22px) var(--mx) clamp(12px,2svh,22px)}
 .wm{width:clamp(168px,50vw,212px);height:auto}
+.wm-a{display:block;justify-self:start}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.casa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1.5px solid currentColor;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;color:var(--tinta);text-decoration:none;white-space:nowrap}
+.casa:hover{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.casa.esc{width:100%;max-width:440px;color:#fff;min-height:56px;padding:12px 28px;font-size:17px}
+.casa.esc:hover{background:#fff;color:var(--tinta);border-color:#fff}
+.acao:has(.casa){display:flex;flex-wrap:wrap;gap:14px}
 .cat{font-weight:700;font-size:min(12px,3.2vw);line-height:1.3;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
 h1{font-weight:400;font-size:min(7.05vw,4.7svh);line-height:1.12;letter-spacing:-.03em;margin-top:clamp(4px,1svh,10px)}
 h1 em{display:block}
@@ -120,12 +127,12 @@ th{font-size:17px}td{text-align:right;font-weight:800;font-size:22px;letter-spac
 /* contas */
 .contas{display:grid;gap:44px;margin-top:clamp(32px,4vw,56px)}
 .conta .rot{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.2;color:rgba(255,255,255,.86);font-weight:400;letter-spacing:-.01em}
-.conta .num{font-weight:800;font-size:min(17.5vw,64px);line-height:.95;letter-spacing:-.065em;margin:8px 0 14px;white-space:nowrap}
+.conta .num{font-weight:800;font-size:min(17.5vw,64px);line-height:.95;letter-spacing:-.035em;margin:8px 0 14px;white-space:nowrap}
+.conta .crit{font-size:clamp(21px,1.8vw,25px);font-weight:600;line-height:1.35;letter-spacing:-.015em;margin:10px 0 14px}
+.conta .num+.crit{margin-top:0}
+.conta .exl{font-size:18px;line-height:1.55;margin-top:12px;color:rgba(255,255,255,.86)}
 .conta p{max-width:46ch}
 .ex{border-top:1px solid var(--fio-esc);margin-top:24px;padding-top:18px}
-.ex ul{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.ex b{display:block;font-weight:800;font-size:clamp(29px,3.2vw,42px);letter-spacing:-.05em;line-height:1.1;white-space:nowrap}
-.ex span:not(.selo){font-size:16px;color:rgba(255,255,255,.8);display:block}
 
 /* quem conduz */
 .conduz{display:grid;gap:28px}
@@ -174,8 +181,8 @@ th{font-size:17px}td{text-align:right;font-weight:800;font-size:22px;letter-spac
  .conduz{grid-template-columns:380px minmax(0,1fr)}.conduz img{max-width:380px}
  .passg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,88px)}.passg .fixo{position:sticky;top:48px;align-self:start}.passos{margin-top:0}
 }
-@media (max-width:349px){.meio{gap:12px;grid-template-columns:minmax(0,1fr) 31%}.foto{height:215px}.fatos li{padding:5px 0;line-height:1.3}.cta{min-height:50px;padding-block:11px 12px}.hero{gap:9px}}
-@media (max-width:300px){.folha{padding:14px}.lug th{font-size:16px}.lug td{font-size:19px}td{font-size:18px}.passos li{grid-template-columns:32px minmax(0,1fr)}.passos p{overflow-wrap:anywhere}.nw,.cat,.conta .num,.ex b,.selo{white-space:normal}.meio{display:block;margin-right:0}.foto{height:180px}.ex ul{grid-template-columns:1fr}.conta .num{font-size:44px}h2,.perg{font-size:27px;overflow-wrap:anywhere}h3{font-size:21px;overflow-wrap:anywhere}.itens div{grid-template-columns:1fr}.itens .pz{grid-row:auto;grid-column:1}.lug .fig{display:none}.cta{padding-inline:14px}}
+@media (max-width:349px){.casa{padding:6px 11px;font-size:14px}.barra{gap:8px}.meio{gap:12px;grid-template-columns:minmax(0,1fr) 31%}.foto{height:215px}.fatos li{padding:5px 0;line-height:1.3}.cta{min-height:50px;padding-block:11px 12px}.hero{gap:9px}}
+@media (max-width:300px){.folha{padding:14px}.lug th{font-size:16px}.lug td{font-size:19px}td{font-size:18px}.passos li{grid-template-columns:32px minmax(0,1fr)}.passos p{overflow-wrap:anywhere}.nw,.cat,.conta .num,.selo{white-space:normal}.meio{display:block;margin-right:0}.foto{height:180px}.ex ul{grid-template-columns:1fr}.conta .num{font-size:44px}h2,.perg{font-size:27px;overflow-wrap:anywhere}h3{font-size:21px;overflow-wrap:anywhere}.itens div{grid-template-columns:1fr}.itens .pz{grid-row:auto;grid-column:1}.lug .fig{display:none}.cta{padding-inline:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 </style>
 </head>
@@ -184,7 +191,7 @@ th{font-size:17px}td{text-align:right;font-weight:800;font-size:22px;letter-spac
 <main>
 
 <header class="hero">
-  <svg class="wm" viewBox="41 36 520 122" role="img" aria-label="Leonardo Sousa · Consultor Patrimonial"><text x="40" y="98" font-family="Lora, Georgia, serif" font-weight="700" font-size="66" letter-spacing=".5" fill="#0a1914">Leonardo Sousa</text><path d="M42 126h72v3H42z" fill="#3ecf8e"/><text x="128" y="150" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="6" fill="#2d3748">CONSULTOR PATRIMONIAL</text></svg>
+  <div class="barra"><a class="wm-a" href="/" aria-label="Leonardo Sousa, Consultor Patrimonial, página inicial"><svg class="wm" viewBox="41 36 520 122" aria-hidden="true"><text x="40" y="98" font-family="Lora, Georgia, serif" font-weight="700" font-size="66" letter-spacing=".5" fill="#0a1914">Leonardo Sousa</text><path d="M42 126h72v3H42z" fill="#3ecf8e"/><text x="128" y="150" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="6" fill="#2d3748">CONSULTOR PATRIMONIAL</text></svg></a><a class="casa" href="/">Página inicial</a></div>
   <div class="tit">
     <p class="cat">Conselho Patrimonial da Família</p>
     <h1><em>Quem cuida do patrimônio</em> <b>inteiro</b> <em>da sua família?</em></h1>
@@ -193,7 +200,7 @@ th{font-size:17px}td{text-align:right;font-weight:800;font-size:22px;letter-spac
     <ul class="fatos">
       <li><span>Para famílias com <strong class="nw">R$ 500 mil</strong> ou mais em investimentos e previdência.</span></li>
       <li><span><strong>Mapa Inteiro, Carta do Conselho e decisão registrada.</strong></span></li>
-      <li><span>Fee de <strong>1% ao ano</strong> sobre investimentos e previdência. Acompanhamento do patrimônio inteiro.</span></li>
+      <li><span>Fee de <strong class="nw">0,08% ao mês</strong> <span class="nw">(1% ao ano)</span> sobre investimentos e previdência. Acompanhamento do patrimônio inteiro.</span></li>
     </ul>
     <div class="foto"><img src="/foto-leo.webp" width="800" height="934" alt="Leonardo Sousa, Consultor Patrimonial, de óculos, paletó azul-marinho e camisa clara" fetchpriority="high"></div>
   </div>
@@ -223,7 +230,7 @@ th{font-size:17px}td{text-align:right;font-weight:800;font-size:22px;letter-spac
   <div class="cx">
     <div class="topo">
       <h2 id="t-rec">O que a família <em>recebe</em></h2>
-      <p class="guia">O processo, mostrado com a família Arantes. Exemplo fictício: nomes e números são inventados.</p>
+      <p class="guia">O processo, mostrado com a família Arantes. A família é fictícia, com nomes e números de exemplo.</p>
     </div>
     <div class="artes">
       <article class="folha mapa">
@@ -308,15 +315,16 @@ th{font-size:17px}td{text-align:right;font-weight:800;font-size:22px;letter-spac
     <div class="contas">
       <div class="conta">
         <h3 class="rot">Critério de entrada</h3>
-        <p class="num">R$ 500 mil</p>
-        <p class="guia">Em investimentos e previdência. Abaixo disso, só com plano documentado para chegar a esse valor em 24 meses.</p>
+        <p class="crit">R$ 500 mil em investimentos e previdência</p>
+        <p class="guia">Abaixo disso, só com plano documentado para chegar a esse valor em 24 meses.</p>
       </div>
       <div class="conta">
         <h3 class="rot">Fee</h3>
-        <p class="num">1% ao ano</p>
+        <p class="num">0,08%</p>
+        <p class="crit">ao mês, o equivalente a 1% ao ano</p>
         <p class="guia">Sobre investimentos e previdência acompanhados. O acompanhamento olha o patrimônio inteiro: empresa, imóveis, dívidas, proteção e sucessão entram no Mapa e na decisão, sem entrar na base do fee.</p>
         <div class="ex"><span class="selo">Exemplo de cálculo</span>
-          <ul><li><span>Base de R$ 500 mil</span><b>R$ 5 mil</b><span>por ano</span></li><li><span>Base de R$ 1 milhão</span><b>R$ 10 mil</b><span>por ano</span></li></ul></div>
+          <p class="exl">Em R$ 500 mil, cerca de R$ 417 por mês.<br>Em R$ 1 milhão, cerca de R$ 833 por mês.</p></div>
       </div>
     </div>
   </div>
@@ -365,7 +373,7 @@ th{font-size:17px}td{text-align:right;font-weight:800;font-size:22px;letter-spac
     <h2 id="t-fim">Comece <em>pela conversa</em></h2>
     <p class="guia">Se a sua família já acumulou e ninguém está cuidando do inteiro, comece pela conversa.</p>
     <p class="guia leve">Critério de entrada: R$ 500 mil em investimentos e previdência, ou plano documentado para chegar em 24 meses.</p>
-    <div class="acao"><a class="cta" href="https://wa.me/554488239993?text=Ol%C3%A1%2C%20Luana.%20Vim%20pelo%20Conselho%20Patrimonial%20da%20Fam%C3%ADlia%20e%20quero%20come%C3%A7ar%20a%20conversa.%20C%C3%B3digo%3A%20CONS-SITE">Começar a conversa</a></div>
+    <div class="acao"><a class="cta" href="https://wa.me/554488239993?text=Ol%C3%A1%2C%20Luana.%20Vim%20pelo%20Conselho%20Patrimonial%20da%20Fam%C3%ADlia%20e%20quero%20come%C3%A7ar%20a%20conversa.%20C%C3%B3digo%3A%20CONS-SITE">Começar a conversa</a><a class="casa esc" href="/">Conhecer o site</a></div>
   </div>
 </section>
 </main>
@@ -376,12 +384,8 @@ th{font-size:17px}td{text-align:right;font-weight:800;font-size:22px;letter-spac
 </div></div></footer>
 
 <script>
-/* WhatsApp da Luana, confirmado pelo Leonardo em 25/12/2026. Mudou o número: trocar aqui
-   e no href dos três botões, que atendem quem está sem JavaScript (código CONS-SITE). */
 const WHATSAPP_LUANA = '554488239993';
 
-/* Lista branca. Código de parceiro (CONS-PARC-NUMERO) ou indicação (CONS-IND-NUMERO)
-   só entra aqui, um a um, com número controlado pelo Leonardo. */
 const CODIGOS = ['CONS-IG-BIO','CONS-IG-FIX1','CONS-IG-FIX2','CONS-IG-FIX3','CONS-IG-REEL-04','CONS-IG-REEL-05','CONS-IG-CAR-06','CONS-IG-REEL-07','CONS-IG-CAR-08','CONS-IG-REEL-09','CONS-IG-DEST-01','CONS-IG-DEST-02','CONS-IG-DEST-03','CONS-IG-DEST-04','CONS-IG-DEST-05','CONS-LEO-COLLAB','CONS-SITE','CONS-CARTA'];
 
 (function () {
@@ -391,7 +395,7 @@ const CODIGOS = ['CONS-IG-BIO','CONS-IG-FIX1','CONS-IG-FIX2','CONS-IG-FIX3','CON
   if (CODIGOS.includes(pedido)) codigo = pedido;
   else {
     let host = '';
-    try { host = new URL(document.referrer).hostname; } catch (e) { /* sem página anterior */ }
+    try { host = new URL(document.referrer).hostname; } catch (e) {  }
     if ((q.get('utm_source') || '').toLowerCase() === 'instagram' || /(^|\.)instagram\.com$/.test(host) || host === 'com.instagram.android') codigo = 'CONS-IG-BIO';
   }
   const texto = 'Olá, Luana. Vim pelo Conselho Patrimonial da Família e quero começar a conversa. Código: ' + codigo;
