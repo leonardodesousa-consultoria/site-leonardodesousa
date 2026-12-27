@@ -574,7 +574,7 @@ document.addEventListener('click', function (e) {
 
 var GA = 'G-PKLSPLG01L', FB = '1160128632546332', _al = false;
 function loadA() {
-  if (_al) return;
+  if (_al || location.hostname !== 'leonardodesousa.com.br') return; // rascunho não conta visita
   var r = localStorage.getItem('cookie_consent'); if (!r) return;
   var c = JSON.parse(r); if (!c.analytics && !c.marketing) return;
   var run = function () { if (c.analytics) loadGA(); if (c.marketing) loadFB(); _al = true; };
