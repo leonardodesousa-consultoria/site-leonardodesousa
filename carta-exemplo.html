@@ -149,10 +149,13 @@ h1{font-weight:400;line-height:1.12;letter-spacing:-.03em}
 .final h2{max-width:18ch}.final .guia{margin-top:22px}.final .cta{margin-top:34px}
 .rod{background:var(--tinta);color:rgba(255,255,255,.8);font-size:15px;line-height:1.55;padding-bottom:44px}
 .rod .cx>div{border-top:1px solid var(--fio-esc);padding-top:30px;display:grid;gap:28px}
-.rod strong{color:#fff}
-.rod ul{display:flex;flex-wrap:wrap;gap:4px 24px}
-.rod a{text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4);display:inline-block;padding-block:8px}
-.rod p{max-width:74ch}
+.rod strong{color:#fff;font-family:var(--serif);font-size:19px;line-height:1.2}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:30px 24px}
+.rt{color:#fff;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.2;margin-bottom:6px}
+.rod a{text-underline-offset:4px;text-decoration:none;display:inline-block;padding-block:7px;line-height:1.35;text-wrap:balance}
+@media (hover:hover){.rod a:hover{color:#fff;text-decoration:underline}}
+.av{font-size:14px;color:rgba(255,255,255,.72)}
+.rod .av{max-width:90ch}
 
 .ck{display:none;position:fixed;inset:auto 0 0;z-index:40;background:var(--branco);border-top:2px solid var(--tinta);padding:16px var(--mx) 18px;font-size:14.5px;line-height:1.45}
 .ck p{max-width:80ch}
@@ -182,7 +185,7 @@ h1{font-weight:400;line-height:1.12;letter-spacing:-.03em}
  .duas{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,88px);align-items:start}
  .duas .fixo{position:sticky;top:56px}
  .conta .num{font-size:clamp(68px,7.6vw,106px)}
- .rod .cx>div{grid-template-columns:5fr 7fr}
+ .rod .cx>div{grid-template-columns:4fr 9fr;gap:44px clamp(32px,4vw,72px)}.rg{grid-template-columns:repeat(4,auto);justify-content:space-between}.av{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta,.palco span b{transition:none}}
 
@@ -500,13 +503,14 @@ body:not(:has(.final)) .rod .cx>div{border-top:0}
   <h2 id="t-fim">A primeira carta da sua família <em>começa numa conversa</em></h2><p class="guia">Conte à Luana o que a sua família quer resolver. Sem extrato nem valor exato.</p><a class="cta" href="https://wa.me/554488239993?text=Ol%C3%A1%2C%20Luana.%20Vim%20pelo%20site%20do%20Leonardo%20e%20quero%20come%C3%A7ar%20a%20conversa.%20C%C3%B3digo%3A%20CONS-SITE">Conversar no WhatsApp</a><p class="fim-l"><a class="mais" href="/conversa">Como é a conversa</a></p></div></section>
 </main>
 <footer class="rod"><div class="cx"><div>
-  <p><strong>Leonardo Sousa · Consultor Patrimonial</strong><br>Famílias em todo o Brasil, a distância.</p>
-  <div>
-    <ul><li><a href="/metodo">Método</a></li><li><a href="/por-dentro">Por dentro</a></li><li><a href="/familia-arantes">Família Arantes</a></li><li><a href="/cartas">Cartas</a></li><li><a href="/sobre">Sobre</a></li></ul>
-    <ul><li><a href="https://www.instagram.com/conselhopatrimonialdafamilia/">Instagram</a></li><li><a href="https://www.linkedin.com/in/leonardopsousa/">LinkedIn</a></li><li><a href="https://www.youtube.com/@leonardopdesousa">YouTube</a></li></ul>
-    <ul><li><a href="/privacidade">Política de Privacidade</a></li><li><a href="/termos">Termos de Uso</a></li><li><a href="#ck" id="ck-abre">Preferências de cookies</a></li></ul>
-    <p style="margin-top:20px">Conteúdo de caráter educativo. As informações não constituem recomendação de investimento. A família Arantes é um exemplo: nomes e números são fictícios.</p>
-  </div>
+  <p class="quem"><strong>Leonardo Sousa</strong><br>Consultor Patrimonial<br>Famílias em todo o Brasil, a distância.</p>
+  <nav class="rg" aria-label="Rodapé">
+    <div><p class="rt" id="rod-1">O trabalho</p><ul aria-labelledby="rod-1"><li><a href="/metodo">Método</a></li><li><a href="/por-dentro">Por dentro do primeiro ano</a></li><li><a href="/familia-arantes">Família Arantes, um exemplo</a></li></ul></div>
+    <div><p class="rt" id="rod-2">Leonardo</p><ul aria-labelledby="rod-2"><li><a href="/sobre">Sobre</a></li><li><a href="/cartas">Cartas</a></li></ul></div>
+    <div><p class="rt" id="rod-3">Redes</p><ul aria-labelledby="rod-3"><li><a href="https://www.instagram.com/conselhopatrimonialdafamilia/">Instagram</a></li><li><a href="https://www.linkedin.com/in/leonardopsousa/">LinkedIn</a></li><li><a href="https://www.youtube.com/@leonardopdesousa">YouTube</a></li></ul></div>
+    <div><p class="rt" id="rod-4">Privacidade</p><ul aria-labelledby="rod-4"><li><a href="/privacidade">Política de Privacidade</a></li><li><a href="/termos">Termos de Uso</a></li><li><a href="#ck" id="ck-abre">Preferências de cookies</a></li></ul></div>
+  </nav>
+  <p class="av">Conteúdo de caráter educativo. As informações não constituem recomendação de investimento. A família Arantes é um exemplo: nomes e números são fictícios.</p>
 </div></div></footer>
 
 <div class="ck" id="ck" role="region" aria-label="Consentimento de cookies">
