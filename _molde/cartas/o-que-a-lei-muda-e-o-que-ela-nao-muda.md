@@ -2,7 +2,7 @@
 titulo: O que a lei muda, e o que ela não muda
 slug: o-que-a-lei-muda-e-o-que-ela-nao-muda
 descricao: Uma mudança tributária mexe com a conta. Não precisa mexer com o alicerce.
-tema: Impostos
+tema: Tributação
 publicado: 2026-07-23
 atualizado: 2026-09-26
 resumo: Uma mudança tributária mexe com a conta. Não precisa mexer com o alicerce.

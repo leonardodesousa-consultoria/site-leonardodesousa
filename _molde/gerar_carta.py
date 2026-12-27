@@ -7,7 +7,7 @@ Uso (na raiz do repo do site):
 
 O que faz, de uma vez:
   1. cartas/<slug>.html com o cabeçalho, o rodapé e o consentimento do site
-     (a casca vem de sobre.html, então qualquer mudança de menu vale para as cartas)
+     (a casca vem de _molde/casca.html, gerada em maquetes-site/paginas-fonte)
   2. schema BlogPosting + FAQPage + BreadcrumbList, autor e organização pelo @id
   3. sitemap.xml, llms.txt e a lista "Cartas recentes" de cartas.html atualizados
 
@@ -53,6 +53,7 @@ def ler_carta(caminho):
             continue
         k, _, v = linha.partition(":")
         meta[k.strip()] = v.strip().strip('"')
+    if meta.get("tema") == "Impostos": meta["tema"] = "Tributação"  # um nome só para o tema, 27/12/2026
     faltam = [k for k in OBRIGATORIOS if not meta.get(k)]
     if faltam:
         raise ErroCarta(f"{caminho}: campos obrigatórios vazios: {', '.join(faltam)}")
@@ -153,6 +154,20 @@ def tabela(linhas):
     return f'<div class="art-tabela"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 
+def pilha(corpo):
+    """No celular, tabela de três colunas ou mais vira cartão, com o nome da coluna em cada linha."""
+    def uma(m):
+        cab = [re.sub(r"<[^>]+>", "", c) for c in re.findall(r"(?s)<th[^>]*>(.*?)</th>", m[0].split("</thead>")[0])]
+        if len(cab) < 3:
+            return m[0]
+        def linha(l):
+            nomes = iter(cab[1:])
+            return re.sub(r"<td>", lambda _: f'<td data-l="{html.escape(html.unescape(next(nomes)), quote=True)}">', l[0])
+        a, z = m[0].split("</thead>")
+        return a.replace('class="art-tabela"', 'class="art-tabela pilha longa"') + "</thead>" + re.sub(r"(?s)<tr>.*?</tr>", linha, z)
+    return re.sub(r'(?s)<div class="art-tabela">.*?</table>', uma, corpo)
+
+
 def texto_puro(md):
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md)
     return re.sub(r"[*#>|]", "", t)
@@ -169,94 +184,48 @@ def data_extenso(iso):
 
 
 # ---------------------------------------------------------------- página
+# O desenho mora em _molde/casca.html (cabeçalho, estilo, rodapé, cookies) e _molde/final.html (chamada do fim).
+# Os dois saem de maquetes-site/paginas-fonte/p3_cartas.py: mudou o menu ou o estilo do site, rodar lá.
 
-CSS_CARTA = """
-.art-capa{ max-width:880px; margin:0 auto 2.2em; padding:0 var(--pad-x); }
-.art-capa img{ display:block; width:100%; height:auto; border-radius:6px; }
-/* ===== Carta do site (gerada por _molde/gerar_carta.py) ===== */
-.art-hero{ padding-top:clamp(6.6rem,13vh,8.6rem); padding-bottom:clamp(1.6rem,3vw,2.4rem); }
-.art-hero .h1{ font-size:clamp(2rem,5vw,3.3rem); max-width:22ch; margin-top:clamp(1.4rem,3vw,2rem); }
-.art-hero .lead{ margin-top:18px; max-width:56ch; }
-.art-by{ margin-top:22px; font-size:.9rem; color:var(--mut); display:flex; flex-wrap:wrap; gap:6px 14px; }
-.art-by a{ color:var(--ink2); }
-.art-body{ max-width:720px; margin:0 auto; padding-inline:var(--pad-x); padding-bottom:var(--sec-y); }
-.art-body > *{ margin-top:1.1em; }
-.art-body p, .art-body li{ font-size:1.08rem; line-height:1.72; color:var(--ink2); }
-.art-body h2{ font-family:var(--serif); font-weight:600; font-size:clamp(1.4rem,2.6vw,1.8rem); line-height:1.2;
-  color:var(--ink); margin-top:2.1em; letter-spacing:-.01em; scroll-margin-top:90px; }
-.art-body h3{ font-family:var(--serif); font-weight:600; font-size:1.2rem; color:var(--ink); margin-top:1.6em; }
-.art-body ul, .art-body ol{ padding-left:1.3em; }
-.art-body li + li{ margin-top:.45em; }
-.art-body a{ color:var(--accent-tx); text-underline-offset:3px; }
-.art-body strong{ color:var(--ink); }
-.art-resposta{ background:var(--paper); border-left:3px solid var(--accent); padding:18px 22px;
-  font-family:var(--serif); font-size:1.14rem !important; line-height:1.6 !important; color:var(--ink) !important; }
-.art-tabela{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
-.art-tabela table{ width:100%; min-width:520px; border-collapse:collapse; font-size:.96rem; background:var(--paper); }
-.art-tabela th, .art-tabela td{ text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--line); line-height:1.5; }
-.art-tabela thead th{ font-weight:600; color:var(--ink); border-bottom:2px solid var(--ink); }
-.art-tabela tbody th{ font-weight:600; color:var(--ink); }
-.art-tabela td{ color:var(--ink2); }
-.art-faq{ margin-top:2.4em !important; }
-.art-faq h2{ margin-bottom:.2em; }
-.faq{ margin-top:14px; border-top:1px solid var(--line); }
-.faq details{ border-bottom:1px solid var(--line); }
-.faq summary{ list-style:none; cursor:pointer; padding:20px 44px 20px 4px; position:relative;
-  font-family:var(--serif); font-size:clamp(1.06rem,1.9vw,1.24rem); font-weight:500; color:var(--ink); transition:color .2s; }
-.faq summary::-webkit-details-marker{ display:none; }
-.faq summary:hover{ color:var(--accent-tx); }
-.faq summary::after{ content:'+'; position:absolute; right:6px; top:50%; transform:translateY(-50%);
-  font-family:var(--sans); font-size:1.5rem; font-weight:300; color:var(--accent-tx); transition:transform .25s; }
-.faq details[open] summary::after{ transform:translateY(-50%) rotate(45deg); }
-.faq .fb{ padding:0 44px 22px 4px; }
-.faq .fb p{ color:var(--ink2); line-height:1.62; }
-.art-autor{ display:flex; gap:18px; align-items:center; margin-top:2.6em !important; padding:22px;
-  background:var(--paper); border:1px solid var(--line-soft); }
-.art-autor img{ width:64px; height:64px; border-radius:50%; object-fit:cover; flex:none; }
-.art-autor p{ font-size:.96rem !important; line-height:1.55 !important; margin:0; }
-.art-autor .nm{ font-family:var(--serif); font-weight:600; color:var(--ink); font-size:1.06rem !important; }
-.art-aviso{ font-size:.86rem !important; color:var(--mut) !important; line-height:1.55 !important; }
-@media (max-width:560px){ .art-autor{ flex-direction:column; align-items:flex-start; } }
-"""
+def molde(nome):
+    return open(os.path.join(RAIZ, "_molde", nome), encoding="utf-8").read()
 
 
-def casca():
-    """Cabeçalho, rodapé e scripts do site, tirados de sobre.html."""
-    h = open(os.path.join(RAIZ, "sobre.html"), encoding="utf-8").read()
-    for marca in ("<main>", "</main>", "</head>", "</style>"):
-        if marca not in h:
-            raise ErroCarta(f"sobre.html mudou de estrutura: não achei {marca}")
-    # blocos JSON-LD próprios do /sobre (perfil e FAQ) saem; os da organização ficam
-    def filtra(m):
-        return "" if ('"ProfilePage"' in m.group(0) or '"FAQPage"' in m.group(0)) else m.group(0)
-    h = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', filtra, h, flags=re.S)
-    h = h.replace(' aria-current="page"', "")
-    # links relativos passam a absolutos, porque a carta mora em /cartas/
-    h = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:|data:)([^"]+?)\.html"', r'\1="/\2"', h)
-    h = re.sub(r'(href|src)="(?!https?:|/|#|mailto:|tel:|data:)([^"]+)"', r'\1="/\2"', h)
-    h = h.replace('href="/index"', 'href="/"')
-    return h
-
-
-def trocar_meta(h, meta, url):
-    titulo = f'{meta["titulo"]} · Leonardo Sousa'
-    desc = html.escape(meta["descricao"], quote=True)
-    t = html.escape(titulo, quote=True)
-    subs = [
-        (r"<title>.*?</title>", f"<title>{html.escape(titulo)}</title>"),
-        (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">'),
-        (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">'),
-        (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{t}">'),
-        (r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">'),
-        (r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="article">'),
-        (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">'),
-        (r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{t}">'),
-        (r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{desc}">'),
-    ]
-    for padrao, novo in subs:
-        h, n = re.subn(padrao, lambda _m, novo=novo: novo, h, count=1, flags=re.S)
-        if n != 1:
-            raise ErroCarta(f"sobre.html mudou: não achei a tag {padrao}")
+def pagina_carta(slug, titulo_html, titulo_pag, desc, tema, resumo_html, by, capa, corpo, dados, og):
+    """Uma carta inteira. Serve a carta nova (montar) e a conversão das já publicadas."""
+    receber = inscricao.bloco(origem=f"carta:{slug}", kicker="", titulo="Receba a próxima carta",
+                              apoio="Uma carta por semana, no seu e-mail.")
+    main = f"""<article id="topo">
+<header class="art-t"><div class="cx">
+  <a class="volta" href="/cartas">Cartas de Vida e Patrimônio</a>
+  <h1>{titulo_html}</h1>
+  <p class="lead">{resumo_html}</p>
+  <p class="art-by"><span>{tema}</span>{by}</p>
+</div></header>
+{capa}
+<div class="art-c">
+{corpo}
+<aside class="art-autor" aria-label="Sobre o autor">
+  <img src="/foto-leo.webp" alt="Leonardo Sousa" width="76" height="89" loading="lazy">
+  <div>
+    <p class="nm">Leonardo Sousa</p>
+    <p>Consultor Patrimonial. Certificações CPA, C-Pro R e C-Pro I da ANBIMA. <a href="/sobre">Conheça a formação e a forma de trabalho</a>.</p>
+  </div>
+</aside>
+{receber}
+<p class="art-aviso">{DISCLAIMER}</p>
+</div>
+</article>
+{molde("final.html")}"""
+    main = pilha(main)
+    main = main.replace('<div class="art-tabela pilha longa">', '<div class="art-tabela pilha longa" tabindex="0" role="region" aria-label="Tabela da carta">')
+    main = main.replace('<div class="art-tabela">', '<div class="art-tabela" tabindex="0" role="region" aria-label="Tabela da carta">')
+    h = molde("casca.html")
+    for k, v in {"SLUG": slug, "TITULO": html.escape(titulo_pag, quote=True), "DESC": html.escape(desc, quote=True), "OG": og,
+                 "DADOS": dados, "JS": inscricao.js(), "CORPO": main}.items():
+        if "{{" + k + "}}" not in h:
+            raise ErroCarta(f"_molde/casca.html mudou: não achei {{{{{k}}}}}")
+        h = h.replace("{{" + k + "}}", v)
     return h
 
 
@@ -273,7 +242,7 @@ def schema(meta, url, faq):
         "datePublished": meta["publicado"] + "T09:00:00-03:00",
         "dateModified": meta["atualizado"] + "T09:00:00-03:00",
         "articleSection": meta["tema"],
-        "image": DOMINIO + "/opengraph-2026-12.jpg",
+        "image": DOMINIO + "/opengraph-2027-01.jpg",
         "author": {"@type": "Person", "@id": PERSON_ID, "name": "Leonardo Sousa",
                    "jobTitle": "Consultor Patrimonial", "url": DOMINIO + "/sobre"},
         "publisher": {"@type": "Organization", "@id": ORG_ID,
@@ -301,7 +270,7 @@ def schema(meta, url, faq):
                    + "\n</script>\n" for g in grafo)
 
 
-CAPA_NA_PAGINA = True   # False: capa só no compartilhamento, no schema e no e-mail
+CAPA_NA_PAGINA = False   # a arte da capa repete o título: fica no compartilhamento, no schema e no e-mail (27/12/2026)
 
 
 def preparar_capa(slug):
@@ -325,83 +294,30 @@ def montar(meta, corpo, faq):
     url = f'{DOMINIO}/cartas/{meta["slug"]}'
     palavras = len(texto_puro(corpo + " ".join(q + " " + r for q, r in faq)).split())
     minutos = max(1, round(palavras / 200))
-    h = casca()
-    h = trocar_meta(h, meta, url)
     capa = preparar_capa(meta["slug"])
-    if capa:
-        h = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")',
-                   lambda m: m.group(1) + capa["jpg"] + m.group(2), h)
-    h = h.replace("</style>", CSS_CARTA + inscricao.CSS + "</style>", 1)
-    h = h.replace("</body>", inscricao.js() + "\n</body>", 1)
-    esquema = schema(meta, url, faq)
-    if capa:
-        esquema = esquema.replace(f'"{DOMINIO}/opengraph-2026-12.jpg"', f'"{capa["jpg"]}"')
-    h = h.replace("</head>", esquema + "</head>", 1)
-
+    og = capa["jpg"] if capa else DOMINIO + "/opengraph-2027-01.jpg"
+    esquema = schema(meta, url, faq).replace(f'"{DOMINIO}/opengraph-2027-01.jpg"', f'"{og}"')
     faq_html = ""
     if faq:
         itens = "".join(f"<details><summary>{inline(q)}</summary><div class=\"fb\">{md_para_html(r)}</div></details>"
                         for q, r in faq)
-        faq_html = f'<section class="art-faq" aria-labelledby="faq"><h2 id="faq">Perguntas frequentes</h2><div class="faq">{itens}</div></section>'
-    receber = inscricao.bloco(origem=f'carta:{meta["slug"]}', kicker="Cartas de Vida e Patrimônio",
-                              titulo="Receba a próxima carta",
-                              apoio="Uma carta por semana, no seu e-mail.")
+        faq_html = f'\n<section class="art-faq" aria-labelledby="faq"><h2 id="faq">Perguntas frequentes</h2><div class="faq">{itens}</div></section>'
     atualizado = ""
     if meta["atualizado"] != meta["publicado"]:
         atualizado = f'<span>Atualizada em <time datetime="{meta["atualizado"]}">{data_extenso(meta["atualizado"])}</time></span>'
-
-    figura_capa = ""
-    if capa and CAPA_NA_PAGINA:
-        figura_capa = (f'<figure class="art-capa"><img src="{capa["webp"]}" width="1600" height="840" '
-                       f'alt="Capa da carta: {html.escape(meta["titulo"], quote=True)}" decoding="async" fetchpriority="high"></figure>')
-    main = f"""<main>
-<article class="art" id="topo">
-<header class="art-hero">
-  <div class="wrap" style="max-width:880px">
-    <div class="masthead">
-      <span><a href="/cartas" style="color:inherit;text-decoration:none">Cartas de Vida e Patrimônio</a></span>
-      <span class="sep"></span>
-      <span>{html.escape(meta["tema"])}</span>
-    </div>
-    <h1 class="h1">{inline(meta["titulo"])}</h1>
-    <p class="lead">{inline(meta["resumo"])}</p>
-    <p class="art-by">
+    by = f"""
       <span>Por <a href="/sobre">Leonardo Sousa</a>, Consultor Patrimonial</span>
       <span>Publicada em <time datetime="{meta["publicado"]}">{data_extenso(meta["publicado"])}</time></span>
       {atualizado}
       <span>{minutos} min de leitura</span>
-    </p>
-  </div>
-</header>
-{figura_capa}
-<div class="art-body">
-{md_para_html(corpo)}
-{faq_html}
-<aside class="art-autor" aria-label="Sobre o autor">
-  <img src="/foto-leo.webp" alt="Leonardo Sousa" width="64" height="64" loading="lazy">
-  <div>
-    <p class="nm">Leonardo Sousa</p>
-    <p>Consultor patrimonial, com taxa anual escrita no contrato. Certificações CPA, C-Pro R e C-Pro I da ANBIMA. <a href="/sobre">Conheça a formação e o método</a>.</p>
-  </div>
-</aside>
-<div style="margin-top:2.4em">
-{receber}
-</div>
-<p class="art-aviso">{DISCLAIMER}</p>
-</div>
-</article>
-{secao_cta()}
-</main>"""
-    h = re.sub(r"<main>.*?</main>", lambda _m: main, h, count=1, flags=re.S)
-    return h
-
-
-def secao_cta():
-    h = open(os.path.join(RAIZ, "sobre.html"), encoding="utf-8").read()
-    m = re.search(r'<section class="sec final" id="conversa">.*?</section>', h, re.S)
-    if not m:
-        raise ErroCarta("sobre.html mudou: não achei a seção final de conversa")
-    return m.group(0)
+    """
+    figura = ""
+    if capa and CAPA_NA_PAGINA:
+        figura = (f'<figure class="art-capa"><img src="{capa["webp"]}" width="1600" height="840" '
+                  f'alt="Capa da carta: {html.escape(meta["titulo"], quote=True)}" decoding="async" fetchpriority="high"></figure>')
+    return pagina_carta(slug=meta["slug"], titulo_html=inline(meta["titulo"]), titulo_pag=f'{meta["titulo"]} · Leonardo Sousa',
+                        desc=meta["descricao"], tema=html.escape(meta["tema"]), resumo_html=inline(meta["resumo"]), by=by, capa=figura,
+                        corpo=md_para_html(corpo) + faq_html, dados=esquema, og=og)
 
 
 # ---------------------------------------------------------------- índices
@@ -438,24 +354,18 @@ def atualizar_llms(cartas):
 
 
 def atualizar_indice(cartas):
+    """/cartas: a mais recente em destaque e as outras em lista."""
     p = os.path.join(RAIZ, "cartas.html")
     s = open(p, encoding="utf-8").read()
     ini, fim = "<!-- CARTAS-SITE:INICIO -->", "<!-- CARTAS-SITE:FIM -->"
-    if ini not in s:
-        s = s.replace('<div class="toc rev d2">', f'<div class="toc rev d2">\n      {ini}\n      {fim}', 1)
-    itens = "".join(f"""
-      <a class="toc-item" href="/cartas/{c["slug"]}">
-        <span class="toc-no num">00</span>
-        <span class="toc-main">
-          <span class="toc-meta">{html.escape(c["tema"])} <span class="date num">{data_extenso(c["publicado"])}</span></span>
-          <h3>{html.escape(c["titulo"])}</h3>
-          <span class="toc-sub">{html.escape(c["descricao"])}</span>
-        </span>
-        <span class="toc-go">Ler a carta</span>
-      </a>""" for c in cartas)
-    s = re.sub(re.escape(ini) + r".*?" + re.escape(fim), lambda _m: ini + itens + "\n      " + fim, s, count=1, flags=re.S)
-    contador = iter(range(1, 999))
-    s = re.sub(r'<span class="toc-no num">\d+</span>', lambda _m: f'<span class="toc-no num">{next(contador):02d}</span>', s)
+    if ini not in s or not cartas:
+        raise ErroCarta("cartas.html mudou: não achei o marcador CARTAS-SITE")
+    e, n = html.escape, cartas[0]
+    itens = f"""
+<a class="nova-c" href="/cartas/{n["slug"]}"><div><p class="toc-meta">{e(n["tema"])}, {data_extenso(n["publicado"])}</p><h3>{e(n["titulo"])}</h3><p class="toc-sub">{e(n["descricao"])}</p><span class="ir">Ler a carta</span></div></a>
+<h2 style="margin:clamp(56px,7vw,104px) 0 clamp(24px,3vw,40px)">As <em>anteriores</em></h2>""" + "".join(f"""
+<a class="toc-item" href="/cartas/{c["slug"]}"><span class="toc-meta">{e(c["tema"])}<br>{data_extenso(c["publicado"])}</span><h3>{e(c["titulo"])}</h3><span class="toc-sub">{e(c["descricao"])}</span></a>""" for c in cartas[1:])
+    s = re.sub(re.escape(ini) + r".*?" + re.escape(fim), lambda _m: ini + itens + "\n" + fim, s, count=1, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
 
 
@@ -477,6 +387,19 @@ def atualizar_home(cartas):
         <a class="tlink" href="/cartas/{c["slug"]}" aria-label="Ler a carta: {html.escape(c["titulo"], quote=True)}">Ler a carta</a>
       </article>""" for i, c in enumerate(cartas[:3], start=1))
     s = re.sub(re.escape(ini) + r".*?" + re.escape(fim), lambda _m: ini + itens + "\n      " + fim, s, count=1, flags=re.S)
+    open(p, "w", encoding="utf-8").write(s)
+
+
+def atualizar_links(cartas):
+    """A carta mais recente na links.html, entre os marcadores CARTA-LINKS. Sem marcador (página antiga), não mexe."""
+    p = os.path.join(RAIZ, "links.html")
+    s = open(p, encoding="utf-8").read()
+    ini, fim = "<!-- CARTA-LINKS:INICIO -->", "<!-- CARTA-LINKS:FIM -->"
+    if ini not in s or not cartas:
+        return
+    c = cartas[0]
+    item = f'<li><a href="/cartas/{c["slug"]}"><b>{html.escape(c["titulo"])}</b><span>Carta mais recente</span></a></li>'
+    s = re.sub(re.escape(ini) + r".*?" + re.escape(fim), lambda _m: ini + item + fim, s, count=1, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
 
 
@@ -516,6 +439,7 @@ def main():
         atualizar_llms(cartas)
         atualizar_indice(cartas)
         atualizar_home(cartas)
+        atualizar_links(cartas)
         print(f"sitemap, llms.txt, /cartas e home atualizados ({len(cartas)} cartas no site)")
     except ErroCarta as e:
         sys.exit(f"ERRO: {e}")

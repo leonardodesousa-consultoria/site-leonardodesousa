@@ -1,7 +1,7 @@
 # site-leonardodesousa
 
 Site institucional (`leonardodesousa.com.br`). HTML estático, sem build, sem backend.
-Fonte canônica: `marca-consultoria/site-2026/prototipo-v2/`.
+Fonte: `marca-consultoria/site-2026/maquetes-site/` (home e /links em `home-fonte`, o resto em `paginas-fonte`, as maquetes em `3d`). Não editar os HTML à mão.
 
 ## Publicação
 
@@ -9,7 +9,7 @@ O deploy é automático via **Publicação via Git** da KingHost: cada `push` na
 branch `master` sincroniza os arquivos para a hospedagem. Não há passo de build.
 
 Fluxo de edição:
-1. Editar o HTML da página.
+1. Editar a fonte em `maquetes-site` e rodar `paginas-fonte/montar_tudo.sh`.
 2. `git add`, `git commit`, `git push origin master`.
 3. A KingHost sincroniza sozinha. Sem "Republish" manual.
 
@@ -19,7 +19,8 @@ Fluxo de edição:
 |-----------------------|------------------|
 | `index.html`          | `/`              |
 | `metodo.html`         | `/metodo`        |
-| `plano-exemplo.html`  | `/plano-exemplo` |
+| `familia-arantes.html` | `/familia-arantes` |
+| `por-dentro.html`     | `/por-dentro`    |
 | `sobre.html`          | `/sobre`         |
 | `cartas.html`         | `/cartas`        |
 | `conversa.html`       | `/conversa`      |

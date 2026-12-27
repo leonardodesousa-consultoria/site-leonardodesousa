@@ -5,20 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Atualize o desenho do seu patrimônio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   FORMULÁRIO DE ATUALIZAÇÃO · versão web
-   Contrato do formulário: versão 2026-10 (SPEC §22.16); campos novos
-   levam a etiqueta discreta "novo · 2026-10". Payload antigo continua
-   valendo: o parser degrada o que faltar para "não sei" ou null.
-   Deriva do formulário local (formulario-atualizacao-cliente.html).
-   Diferença: liga em um link pessoal com token, envia direto para
-   a função Supabase em vez de copiar texto para o WhatsApp.
-   Tema light da spec do desenho patrimonial.
-   ============================================================ */
 
 *{margin:0;padding:0;box-sizing:border-box}
 
@@ -40,7 +27,6 @@ body{
 
 .wrap{max-width:640px; margin:0 auto; padding:0 16px}
 
-/* ---------- telas de bloqueio (sem token / link expirado) ---------- */
 .tela-bloqueio{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px}
 .tela-bloqueio .card{max-width:420px; width:100%; background:linear-gradient(160deg,#15402c,#0a1914); color:#fff;
   border-radius:20px; padding:38px 30px; text-align:center; box-shadow:0 20px 50px rgba(10,25,20,.28)}
@@ -52,7 +38,6 @@ body{
 .tela-bloqueio .assinatura{margin-top:26px; padding-top:18px; border-top:1px solid rgba(255,255,255,.12);
   font-size:12.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:rgba(255,255,255,.55)}
 
-/* ---------- topo ---------- */
 .topbar{
   position:sticky; top:0; z-index:40;
   background:rgba(245,245,240,.92); backdrop-filter:blur(8px);
@@ -64,7 +49,6 @@ body{
 .prog-fill{height:100%; width:0%; border-radius:99px; background:var(--gdk); transition:width .4s ease}
 .prog-lab{font-size:12px; font-weight:700; letter-spacing:.4px; color:var(--ink2); white-space:nowrap}
 
-/* ---------- hero ---------- */
 .hero{background:linear-gradient(160deg,#15402c,#0a1914); color:#fff; padding:40px 0 34px; margin-bottom:8px}
 .hero .wrap{position:relative}
 .pill{display:inline-flex; align-items:center; gap:9px; background:rgba(62,207,142,.08);
@@ -83,7 +67,6 @@ body{
   border-radius:12px; padding:12px 14px; font-size:13.5px; color:rgba(255,255,255,.88)}
 .aviso-validacao .ic{flex:none; width:20px; height:20px; color:var(--warn)}
 
-/* ---------- blocos / acordeão ---------- */
 .bloco{background:var(--card); border:1px solid var(--border); border-radius:16px;
   margin:14px 0; box-shadow:0 2px 14px rgba(10,25,20,.05); overflow:hidden}
 .bloco-head{display:flex; align-items:center; gap:14px; width:100%; text-align:left;
@@ -104,7 +87,6 @@ body{
 .intro-txt{font-size:16px; color:var(--ink2); line-height:1.62}
 .intro-txt strong{color:var(--ink)}
 
-/* ---------- campos ---------- */
 .grupo{margin:16px 0}
 .grupo:first-child{margin-top:6px}
 label.lab{display:block; font-size:13px; font-weight:700; letter-spacing:.3px; color:var(--ink2); margin-bottom:7px}
@@ -124,7 +106,6 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
   font-size:15px; font-weight:700; color:var(--muted); z-index:2; pointer-events:none}
 .prefix-money .control{padding-left:44px}
 
-/* estado do campo */
 .field .badge{position:absolute; right:8px; top:8px; height:36px; min-width:36px; padding:0 8px;
   display:inline-flex; align-items:center; justify-content:center; gap:5px;
   border-radius:9px; border:1px solid var(--border); background:#fff;
@@ -135,7 +116,6 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
 .badge .lbl{display:none}
 @media(min-width:520px){.badge .lbl{display:inline}}
 
-/* segmentado (toggles de toque) */
 .seg{display:flex; gap:8px; flex-wrap:wrap}
 .seg button{flex:1; min-width:92px; min-height:50px; font:inherit; font-size:14.5px; font-weight:700;
   color:var(--ink2); background:var(--surface-soft); border:1.5px solid var(--border);
@@ -144,14 +124,12 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
 .seg button.no[aria-pressed="true"]{background:rgba(10,25,20,.05); border-color:var(--ink2); color:var(--ink2)}
 .seg button.dunno[aria-pressed="true"]{background:rgba(224,121,26,.10); border-color:var(--warn); color:var(--warn)}
 
-/* chips (multi seleção) */
 .chips{display:flex; gap:8px; flex-wrap:wrap}
 .chips button{font:inherit; font-size:14px; font-weight:600; color:var(--ink2);
   background:var(--surface-soft); border:1.5px solid var(--border); border-radius:99px;
   padding:11px 15px; min-height:46px; cursor:pointer; transition:all .16s ease}
 .chips button[aria-pressed="true"]{background:var(--ok-soft); border-color:var(--gdk); color:var(--gdk)}
 
-/* cartão repetível */
 .item{border:1.5px solid var(--border); border-radius:14px; padding:14px; margin:12px 0; background:#fbfbf9}
 .item-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
 .item-head .it-t{font-size:12px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted)}
@@ -166,12 +144,10 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
 
 .sub-cond{margin-top:12px; padding-top:12px; border-top:1px dashed var(--border)}
 
-/* aviso suave dentro de um cartão de meta (nunca bloqueia o envio) */
 .aviso-meta{display:none; margin-top:10px; font-size:12.5px; line-height:1.45; color:var(--warn);
   background:rgba(224,121,26,.08); border:1px solid rgba(224,121,26,.28); border-radius:10px; padding:9px 11px}
 .aviso-meta.show{display:block}
 
-/* confirmar seção */
 .confirmar-sec{width:100%; margin-top:18px; font:inherit; font-size:15px; font-weight:800;
   color:#fff; background:var(--gdk); border:none; border-radius:12px; padding:15px; min-height:54px; cursor:pointer;
   display:flex; align-items:center; justify-content:center; gap:8px}
@@ -179,7 +155,6 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
 .aviso-rascunho{display:flex; gap:8px; align-items:center; font-size:12.5px; color:var(--muted); margin-top:14px}
 .aviso-rascunho .ic{width:15px; height:15px; flex:none; color:var(--muted)}
 
-/* ---------- prévia da árvore ---------- */
 .arvore-legenda{font-size:13.5px; color:var(--ink2); margin-bottom:16px}
 .org{display:flex; flex-direction:column; align-items:center; overflow-x:auto; padding-bottom:6px}
 .org-inner{min-width:min-content; display:flex; flex-direction:column; align-items:center; width:100%}
@@ -211,7 +186,6 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
 .leaf.fora{border-style:dashed}
 .leaf.fora .ld{color:var(--muted)}
 
-/* etiqueta discreta de campo novo (versão 2026-10, SPEC §22.16) */
 .chip-novo{display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.3px; color:var(--muted);
   border:1px solid var(--border); border-radius:99px; padding:1px 8px; margin-left:8px;
   vertical-align:middle; white-space:nowrap; text-transform:none}
@@ -220,7 +194,6 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
   background:rgba(224,121,26,.09); border:1px solid rgba(224,121,26,.3); border-radius:99px; padding:6px 12px}
 .q-chip b{width:18px; height:18px; border-radius:50%; background:var(--warn); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:12px}
 
-/* ---------- envio ---------- */
 .saida{width:100%; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; color:var(--ink);
   background:var(--surface-soft); border:1.5px solid var(--border); border-radius:12px; padding:14px; min-height:180px;
   white-space:pre; overflow:auto; margin:14px 0}
@@ -238,13 +211,11 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
   opacity:0; pointer-events:none; transition:all .3s ease; z-index:80}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
-/* consentimento LGPD */
 .consent{display:flex; gap:10px; align-items:flex-start; margin:18px 0; font-size:13.5px; color:var(--ink2);
   line-height:1.5; cursor:pointer; background:var(--surface-soft); border:1.5px solid var(--border);
   border-radius:12px; padding:14px}
 .consent input[type="checkbox"]{margin-top:2px; width:19px; height:19px; flex:none; accent-color:var(--gdk); cursor:pointer}
 
-/* status de envio / confirmação / fallback */
 .status-envio{font-size:14px; color:var(--ink2); margin-top:12px}
 .confirmacao{text-align:center; padding:18px 6px}
 .confirmacao .ic-wrap{width:56px; height:56px; border-radius:50%; background:var(--ok-soft);
@@ -255,18 +226,50 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
 .fallback-envio{margin-top:16px; padding:14px; background:rgba(224,121,26,.08); border:1px solid rgba(224,121,26,.28); border-radius:12px}
 .fallback-envio p{font-size:13.5px; color:var(--ink2); margin-bottom:12px; line-height:1.5}
 
-/* ---------- rodapé ---------- */
 .foot{border-top:1px solid var(--border); margin-top:30px; padding:22px 0 10px; text-align:center}
 .foot .nome{font-weight:800; color:var(--ink); font-size:15px}
 .foot .cargo{font-size:13.5px; color:var(--ink2)}
 .foot .nota{font-size:12px; color:var(--muted); margin-top:12px; max-width:34em; margin-left:auto; margin-right:auto; line-height:1.5}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@font-face{font-family:Inter;font-weight:300 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:Lora;font-weight:400 700;font-display:swap;src:url(/fonts/lora-latin.woff2) format('woff2')}
+@font-face{font-family:Lora;font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/lora-italic-latin.woff2) format('woff2')}
+:root{--border:#c9d0c8;--muted:#52635a;--line:#c9d0c8;--gdk:#0a1914;--warn:#7a4a08;--bad:#a02016;--surface-soft:#fff;--ok-soft:#e9ece5}
+body{font-size:17px}
+.topbar{background:#f5f5f0;backdrop-filter:none}.prog-track{background:#d5dbd2;border-radius:0;height:6px}.prog-fill{border-radius:0}.prog-lab{font-size:15px;letter-spacing:0}
+.hero{background:none;color:var(--ink);padding:44px 0 20px}.hero .pill{display:none}
+.hero h1,.tela-bloqueio h1{font-family:'Lora',serif;font-style:italic;font-weight:400;font-size:clamp(36px,9vw,52px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
+.hero h1 .it{color:inherit}.hero p{color:var(--ink2);font-size:18px}
+.privacy{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0 0;margin-top:22px;color:var(--ink2);font-size:16px}.privacy .ic{display:none}
+.aviso-validacao{background:#f6e9d3;border:0;border-radius:0;color:#5a3604;font-size:16px}.aviso-validacao .ic{color:#5a3604}
+.tela-bloqueio .card{background:none;color:var(--ink);box-shadow:none;border-radius:0}.tela-bloqueio .ic-wrap{display:none}.tela-bloqueio p{color:var(--ink2);font-size:18px}
+.tela-bloqueio .assinatura{color:var(--ink2);border-color:var(--border);letter-spacing:0;text-transform:none;font-size:16px;font-weight:600}
+.bloco{border:0;border-radius:0;box-shadow:none;margin:12px 0}.bloco-head{padding:22px 20px}.bloco-body{padding:0 20px 26px}
+.bloco-head .n{background:none;border:0;width:34px;height:auto;font-size:36px;font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--ink)}.bloco-head .n.done{background:none;color:var(--ink)}
+.bloco-head h2{font-size:23px;letter-spacing:-.015em}.bloco-head .sub{font-size:15.5px}
+label.lab{font-size:16px;font-weight:600;letter-spacing:0;color:var(--ink)}.hint{font-size:15px;font-style:normal}
+.control{border:1.5px solid #75877d;border-radius:6px;font-size:17px;min-height:56px}.field.ok .control{border-color:var(--ink)}.field .badge{border-radius:6px;font-size:13px}
+.seg button,.chips button{border:1.5px solid #75877d;border-radius:40px;background:none;font-size:16px;font-weight:600;color:var(--ink)}
+.seg button[aria-pressed="true"],.seg button.no[aria-pressed="true"],.seg button.dunno[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.item{border:0;border-top:1px solid var(--border);border-radius:0;padding:18px 0}.item-head .it-t{font:700 19px/1.2 'Lora',serif;letter-spacing:0;text-transform:none;color:var(--ink)}.item-head .rm{font-size:15px}
+.addbtn{background:none;border:1.5px solid var(--ink);border-radius:40px;color:var(--ink);font-size:16px}
+.confirmar-sec,.btn{border-radius:40px;font-size:17px;font-weight:700;min-height:56px}.confirmar-sec.feito{background:none;color:var(--ink)}
+.btn-primary:disabled{background:#d5dbd2;color:#52635a}.btn-ghost{background:none;border-color:var(--ink)}
+.aviso-rascunho,.aviso-meta,.arvore-legenda,.consent,.status-envio,.instr,.fallback-envio p,.q-chip{font-size:15.5px}
+.aviso-meta,.fallback-envio,.q-chip{background:#f6e9d3;border:0;color:#5a3604}.aviso-meta,.fallback-envio{border-radius:0}.q-chip b{background:#5a3604}
+.instr{border:0;border-radius:0;background:var(--ok-soft)}.consent{border:0;border-radius:0;background:var(--ok-soft)}.consent input[type="checkbox"]{width:24px;height:24px;accent-color:var(--ink)}
+.org-root{background:var(--ink);border-radius:0;box-shadow:none}.org-root .k,.org-hub .hk{font:600 14px Inter;letter-spacing:0;text-transform:none}.org-hub{background:var(--ok-soft);border:0;border-radius:0}.leaf{border-radius:0;border:1px solid var(--border);box-shadow:none}.leaf .lk,.leaf .ld{font-size:14px}
+.leaf.aberta{background:#f6e9d3;border-color:#7a4a08}.leaf.divida{background:#f6dfdb;border-color:#a02016}
+.org-root .s{color:rgba(255,255,255,.8);font-size:14px}
+.chip-novo{display:none}.confirmacao .ic-wrap{display:none}.confirmacao h3{font-size:28px}.confirmacao p{font-size:17px}
+.foot .nota{font-size:15px}.foot .cargo{font-size:15px}
+:focus-visible{outline:3px solid #15804f;outline-offset:3px}
 </style>
 </head>
 <body>
 
-<!-- ================= tela: sem token na URL ================= -->
 <div class="tela-bloqueio" id="telaSemToken" style="display:none">
   <div class="card">
     <div class="ic-wrap">
@@ -278,7 +281,6 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
   </div>
 </div>
 
-<!-- ================= tela: link expirado ================= -->
 <div class="tela-bloqueio" id="telaExpirado" style="display:none">
   <div class="card">
     <div class="ic-wrap">
@@ -290,11 +292,9 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
   </div>
 </div>
 
-<!-- ================= app (formulário) ================= -->
 <div id="appRoot" style="display:none">
 
-  <!-- barra de progresso -->
-  <div class="topbar">
+    <div class="topbar">
     <div class="wrap">
       <div class="prog-row">
         <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
@@ -303,8 +303,7 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
     </div>
   </div>
 
-  <!-- abertura -->
-  <header class="hero">
+    <header class="hero">
     <div class="wrap">
       <span class="pill"><span class="d"></span>Atualização do plano</span>
       <h1>Atualize o desenho do <span class="it">seu patrimônio</span></h1>
@@ -320,7 +319,7 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
     </div>
   </header>
 
-  <div class="wrap" id="form"><!-- seções injetadas por JS --></div>
+  <div class="wrap" id="form"></div>
 
   <div class="wrap">
     <div class="foot">
@@ -335,18 +334,10 @@ textarea.control{min-height:76px; padding-right:14px; resize:vertical; line-heig
 </div>
 
 <script>
-/* ============================================================
-   CONFIG
-   ============================================================ */
 const CONFIG = {
   FUNC_URL: "https://dhxhrcpxvwktqcquhkez.supabase.co/functions/v1/atualizacao"
 };
 
-/* ============================================================
-   DADOS_INICIAIS
-   Versão web: formulário em branco. Nada de dado de cliente
-   pré-preenchido aqui. Cada resposta é do próprio cliente.
-   ============================================================ */
 const DADOS_INICIAIS = {
   versao: "2026-10",
   familia: {
@@ -418,10 +409,6 @@ const DADOS_INICIAIS = {
     internacional: "nao_sei",
     offshore:      "nao_sei"
   },
-  // ============================================================
-  // Versão 2026-10 (SPEC §22.16): campos novos, todos opcionais.
-  // Número não informado fica null (nunca 0); pergunta sem resposta, "nao_sei".
-  // ============================================================
   sucessaoExtra: {
     ascendentesVivos: "nao_sei",        // pais vivos hoje (sem filhos, eles entram na partilha)
     regimeFormalizadoPacto: "nao_sei",  // regime de bens registrado em pacto antenupcial
@@ -430,7 +417,6 @@ const DADOS_INICIAIS = {
   },
   protecao: {
     apolices: []   // {tipo, seguradora, capital, premioMes, vigencia, carencia, beneficioMensal,
-                   //  beneficiarioIndicado, beneficiarioNome, dataRevisaoBeneficiario} (§22.5)
   },
   cuidadosLongaDuracao: { tem: "nao_sei", quemCuidaria: "", custoMensal: null },
   bensDeValor: [],   // {descricao, valorEstimado, destino}: fora da soma da prévia (§22.12)
@@ -438,9 +424,6 @@ const DADOS_INICIAIS = {
   preferenciaSaque: ""   // "de onde tiraria primeiro": preferência do cliente; a política é do IPS
 };
 
-/* ============================================================
-   TOKEN e gate de acesso
-   ============================================================ */
 function lerToken(){
   try{ return new URLSearchParams(window.location.search).get('t') || ''; }
   catch(e){ return ''; }
@@ -476,9 +459,6 @@ async function validarTokenEIniciar(){
   }
 }
 
-/* ============================================================
-   APP (tudo abaixo só roda com token presente e não expirado)
-   ============================================================ */
 function montarApp(){
   mostrarTela('appRoot');
   if(avisoValidacaoAtivo){
@@ -486,14 +466,11 @@ function montarApp(){
     if(av) av.style.display = 'flex';
   }
 
-  /* -------------- estado (fonte de verdade) -------------- */
   const CHAVE = "form-atualizacao-patrimonio-v" + DADOS_INICIAIS.versao + "-" + TOKEN;
   let estado = structuredClone(DADOS_INICIAIS);
   (function carregarRascunho(){
-    // rascunho salvo na versao anterior (a chave leva a versao): carrega, e as migracoes abaixo completam
     const CHAVE_ANTERIOR = "form-atualizacao-patrimonio-v2026-09-" + TOKEN;
     let veioDaAnterior = false;
-    // cada chave é lida à parte: a atual corrompida não impede de carregar a anterior
     const lerRascunho = k => {
       try{ const raw = localStorage.getItem(k); if(!raw) return null;
            const d = JSON.parse(raw); return (d && typeof d==='object' && !Array.isArray(d)) ? d : null; }
@@ -502,13 +479,11 @@ function montarApp(){
     let rasc = lerRascunho(CHAVE);
     if(!rasc){ rasc = lerRascunho(CHAVE_ANTERIOR); veioDaAnterior = !!rasc; }
     if(rasc) estado = Object.assign(estado, rasc);
-    // bloco com tipo errado no rascunho (nulo, texto onde era objeto) volta ao inicial: nunca trava a página
     Object.keys(DADOS_INICIAIS).forEach(k=>{
       const ini = DADOS_INICIAIS[k];
       if(ini && typeof ini==='object'){
         const v = estado[k];
         if(!v || typeof v!=='object' || Array.isArray(v)!==Array.isArray(ini)) estado[k] = structuredClone(ini);
-        // bloco incompleto: o campo que falta no rascunho recebe o valor inicial
         else if(!Array.isArray(ini)) estado[k] = Object.assign(structuredClone(ini), v);
       }
     });
@@ -518,7 +493,6 @@ function montarApp(){
     if(!estado.sucessao) estado.sucessao = structuredClone(DADOS_INICIAIS.sucessao);
     if(!estado.sucessao.notas) estado.sucessao.notas = structuredClone(DADOS_INICIAIS.sucessao.notas);
     if(!Array.isArray(estado.objetivo.metas)) estado.objetivo.metas = [];
-    // campos que nasceram na versao 2026-08b: rascunho antigo nao os tem
     ['modeloConjuge','rendaBrutaAnualConjuge','dependentes'].forEach(k=>{
       if(estado.irpf[k] === undefined) estado.irpf[k] = DADOS_INICIAIS.irpf[k];
     });
@@ -529,7 +503,6 @@ function montarApp(){
     if(!estado.contingencias) estado.contingencias = structuredClone(DADOS_INICIAIS.contingencias);
     if(!estado.pilares) estado.pilares = structuredClone(DADOS_INICIAIS.pilares);
     if(estado.pilares.invalidez === undefined) estado.pilares.invalidez = 'nao_sei';
-    // campos que nasceram na versao 2026-09: rascunho antigo nao os tem
     if(!estado.empresa) estado.empresa = structuredClone(DADOS_INICIAIS.empresa);
     ['ufDomicilio','uniaoEstavelFormalizada','filhosOutrosVinculos','filhosOutrosVinculosDetalhe','dataNascimento','dataNascimentoIso'].forEach(k=>{
       if(estado.familia[k] === undefined) estado.familia[k] = DADOS_INICIAIS.familia[k];
@@ -544,7 +517,6 @@ function montarApp(){
     ['seguroBeneficiarios','seguroBeneficiariosQuem'].forEach(k=>{
       if(estado.pilares[k] === undefined) estado.pilares[k] = DADOS_INICIAIS.pilares[k];
     });
-    // campos que nasceram na versao 2026-10: rascunho antigo nao os tem
     if(!estado.sucessaoExtra) estado.sucessaoExtra = structuredClone(DADOS_INICIAIS.sucessaoExtra);
     if(!Array.isArray(estado.sucessaoExtra.doacoesFeitas)) estado.sucessaoExtra.doacoesFeitas = [];
     if(!Array.isArray(estado.sucessaoExtra.legadosEmEspecie)) estado.sucessaoExtra.legadosEmEspecie = [];
@@ -564,10 +536,8 @@ function montarApp(){
     ['valorMercado','distribuicaoMensal','eventoLiquidez','eventoLiquidezDetalhe'].forEach(k=>{
       if(estado.empresa[k] === undefined) estado.empresa[k] = DADOS_INICIAIS.empresa[k];
     });
-    // retrocompatibilidade: texto livre da versao antiga vira a observacao
     if(!estado.objetivo.observacao) estado.objetivo.observacao = estado.objetivo.planoNovo || "";
     estado.objetivo.planoNovo = estado.objetivo.observacao;
-    // o rascunho antigo passa para a chave atual e sai do aparelho (dado patrimonial nao fica orfao)
     try{
       if(veioDaAnterior) localStorage.setItem(CHAVE, JSON.stringify(estado));
       if(CHAVE_ANTERIOR !== CHAVE) localStorage.removeItem(CHAVE_ANTERIOR);
@@ -575,11 +545,9 @@ function montarApp(){
   })();
   const secoesConfirmadas = new Set();
 
-  /* -------------- helpers -------------- */
   const $ = (s,r=document)=>r.querySelector(s);
   const fmtGrupo = n => new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(n||0);
   const fmtBRL   = n => "R$ " + fmtGrupo(n);
-  // centavos colados ("1.500,50", "1500.50") saem antes: o campo guarda reais inteiros
   const parseNum = v => Number(String(v).trim().replace(/[.,]\d{1,2}$/,'').replace(/[^\d]/g,'')) || 0;
   function fmtCompacto(n){
     n = n||0;
@@ -599,10 +567,7 @@ function montarApp(){
     clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2200);
   }
 
-  /* -------------- construtor de campo -------------- */
-  /* -------------- versão 2026-10: etiqueta de campo novo e listas fixas -------------- */
   function chipNovo(){
-    // 01/10/2026: a etiqueta "novo · 2026-10" não aparece ao cliente (para ele tudo é novo, e o código é interno)
     return document.createDocumentFragment();
   }
   function tituloNovo(texto, primeiro){
@@ -611,7 +576,6 @@ function montarApp(){
     t.textContent = texto; t.appendChild(chipNovo());
     return t;
   }
-  // número com vírgula decimal (taxa do contrato); vazio ou inválido vira null
   const parseDec = v => { const t = String(v ?? '').trim().replace(',', '.').replace(/[^\d.]/g,''); const n = parseFloat(t); return isFinite(n) ? n : null; };
   const SIM_NAO_SEI = [{v:'sim',txt:'Sim'},{v:'nao',txt:'Não', cls:'no'},{v:'nao_sei',txt:'Não sei', cls:'dunno'}];
   const TIPOS_APOLICE = [{v:'',txt:'Escolha o tipo'},'Seguro de vida','Invalidez','Doença grave','Diária por incapacidade',
@@ -636,7 +600,6 @@ function montarApp(){
     const confirmar = ()=>{ f.classList.add('ok'); };
     badge.addEventListener('click', confirmar);
     let hintEl = null;
-    // 2026-10 (19/10): campo com validar(texto) so fica confirmado quando o texto e valido
     const conferir = ()=>{
       if(!o.validar) return;
       const msg = o.validar(el.value);
@@ -645,7 +608,6 @@ function montarApp(){
     };
     el.addEventListener('input', ()=>{
       confirmar();
-      // 2026-10: campo de dinheiro vazio vira null ("não informado"), nunca 0
       const vazio = String(el.value).trim()==='';
       let v = o.money ? (vazio ? null : parseNum(el.value))
             : o.decimal ? (vazio ? null : parseDec(el.value))
@@ -670,7 +632,6 @@ function montarApp(){
     if(o.label){ const l=document.createElement('label'); l.className='lab'; l.textContent=o.label; if(o.novo) l.appendChild(chipNovo()); g.appendChild(l); }
     const f = document.createElement('div'); f.className='field';
     const sel = document.createElement('select'); sel.className='control';
-    // opção pode ser texto ou {v, txt}: o valor técnico nunca aparece cru na tela
     o.opcoes.forEach(op=>{ const v=(typeof op==='object')?op.v:op, t=(typeof op==='object')?op.txt:op;
       const opt=document.createElement('option'); opt.value=v; opt.textContent=t; if(v===o.valor) opt.selected=true; sel.appendChild(opt); });
     sel.addEventListener('change', ()=>{ f.classList.add('ok'); o.onInput(sel.value); mudou(); });
@@ -697,9 +658,6 @@ function montarApp(){
     return g;
   }
 
-  /* ============================================================
-     RENDER DAS SEÇÕES
-     ============================================================ */
   const form = $('#form');
   let idSecao = 0;
   function bloco(numero, titulo, sub, montarCorpo, comConfirmar=true){
@@ -738,15 +696,12 @@ function montarApp(){
     $('#progLab').textContent = n + ' de ' + total;
   }
 
-  /* -------- 1. Família -------- */
-  // 2026-09: a UF decide a regra de ITCMD da família; sem ela não há leitura possível
   const UFS = ['Não sei','AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB',
                'PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
   const ESTADOS_CIVIS = ['Solteiro(a)','Casado(a)','União estável',
                          'Separado(a) de fato, sem divórcio averbado','Divorciado(a)','Viúvo(a)'];
   const COM_REGIME = ['Casado(a)','União estável','Separado(a) de fato, sem divórcio averbado'];
   bloco(1,'Sua família','O que mudou no último ano', body=>{
-    // 2026-10 (19/10): sem a idade de hoje o plano nao tem ponto de partida
     body.appendChild(campoTexto({label:'Sua data de nascimento', valor:estado.familia.dataNascimento,
       placeholder:'dd/mm/aaaa', hint:'a conta do plano parte da sua idade de hoje',
       validar:v=> (String(v).trim() && !dataNascimentoIso(v)) ? 'não reconheci a data: use dia/mês/ano, com o ano em 4 dígitos' : '',
@@ -822,10 +777,7 @@ function montarApp(){
     c.appendChild(campoTexto({label:'Quantos e que idades', valor:estado.familia.filhosOutrosVinculosDetalhe,
       placeholder:'ex: 1, com 22 anos', onInput:v=>estado.familia.filhosOutrosVinculosDetalhe=v}));
   }
-  // 2026-10 (19/10): dd/mm/aaaa (com ou sem barras) vira AAAA-MM-DD; data impossivel ou futura vira ""
   function dataNascimentoIso(texto){
-    // com separador: dia e mes com 1 ou 2 digitos, ano com 4 ("1/2/1970", "01.02.1970");
-    // sem separador: exatamente 8 digitos ("01021970"). Ano com 2 digitos e recusado.
     const s = String(texto ?? '').trim();
     let dia, mes, ano;
     if(/\D/.test(s)){
@@ -842,12 +794,10 @@ function montarApp(){
     return ano + '-' + String(mes).padStart(2,'0') + '-' + String(dia).padStart(2,'0');
   }
   function idadesDeclaradas(texto){
-    // o texto livre continua sendo o campo; a lista de numeros e o que permite ver herdeiro menor
     const achados = String(texto ?? '').match(/\d{1,3}/g) || [];
     return achados.map(Number).filter(n=>n>=0 && n<=120);
   }
 
-  /* -------- 2. Objetivo âncora -------- */
   const PRIORIDADES = ['essencial','importante','desejável'];
   const MOEDAS = ['R$','US$','€'];
   const TITULARES = ['você','cônjuge','conjunto'];
@@ -880,7 +830,6 @@ function montarApp(){
       placeholder:'morar fora, apoiar os filhos, nada por enquanto', onInput:v=>estado.objetivo.observacao=v}));
   });
   function anoDeclarado(v){
-    // ano só vale como dado quando vem com quatro dígitos; o resto é rascunho de digitação
     const t = String(v ?? '').trim();
     return /^\d{4}$/.test(t) ? Number(t) : null;
   }
@@ -945,11 +894,8 @@ function montarApp(){
     };
   }
 
-  /* -------- payload dos campos novos da versão 2026-10 (SPEC §22.16) -------- */
-  // número não informado sai null, nunca 0
   function numOuNulo(v){ return (typeof v==='number' && isFinite(v) && v>0) ? v : null; }
   function txt(v){ return String(v ?? '').trim(); }
-  // tipos de apólice sem beneficiário: a pergunta não aparece e nada vai no envio
   const semBeneficiario = t => t==='Plano de saúde' || t==='Seguro residencial';
   function apolicesPayload(){
     return (estado.protecao.apolices||[])
@@ -987,7 +933,6 @@ function montarApp(){
       .map(l => ({ bem: txt(l.bem), para_quem: txt(l.paraQuem) }));
   }
 
-  /* -------- 3. Renda e custo de vida -------- */
   bloco(3,'Renda e custo de vida','O que entra e o que sai por mês', body=>{
     body.appendChild(campoTexto({label:'Renda mensal líquida, você', money:true, valor:estado.rendaCusto.rendaMembro1,
       onInput:v=>estado.rendaCusto.rendaMembro1=v}));
@@ -1017,7 +962,6 @@ function montarApp(){
     irpfNota.textContent = 'Essa resposta define se a previdência dedutível devolve imposto para o seu plano.';
     body.appendChild(irpfNota);
 
-    // 2026-10: doações recorrentes (filantropia)
     body.appendChild(tituloNovo('Doações recorrentes'));
     body.appendChild(segmentado({label:'Faz doações recorrentes hoje', valor:estado.filantropia.recorrente,
       opcoes:SIM_NAO_SEI, hint:'igreja, instituição, causa que você apoia todo mês ou todo ano',
@@ -1052,7 +996,6 @@ function montarApp(){
     el.innerHTML = 'Sobra mensal estimada: <strong class="num">'+fmtBRL(s)+'</strong>';
   }
 
-  /* -------- 4. A árvore (repetíveis) -------- */
   const CONTINGENCIAS = [
     {k:'aval',     nk:'avalNota',     q:'Já prestou aval ou fiança para alguém ou para empresa?',
      hint:'inclui contrato de aluguel e empréstimo de empresa da família'},
@@ -1080,7 +1023,6 @@ function montarApp(){
     const contEmp = document.createElement('div'); contEmp.id='blocoEmpresa'; body.appendChild(contEmp);
     renderEmpresa();
 
-    // 2026-10: bens de valor (fora da soma da prévia, SPEC §22.12)
     body.appendChild(tituloNovo('Bens de valor'));
     const hbv = document.createElement('div'); hbv.className='hint'; hbv.style.marginTop='2px'; hbv.style.marginBottom='4px';
     hbv.textContent='veículo, obra de arte, joia, coleção, carta de crédito: o que não é conta nem imóvel, mas tem destino a combinar';
@@ -1150,7 +1092,6 @@ function montarApp(){
         sub.appendChild(campoSelect({label:'Beneficiário indicado', valor:item.beneficiario||'não sei', opcoes:['sim','não','não sei'],
           hint:'quem recebe o saldo está escrito na apólice', onInput:v=>item.beneficiario=v}));
         sub.appendChild(campoTexto({label:'Aporte mensal', money:true, valor:item.aporteMensal, onInput:v=>item.aporteMensal=v}));
-        // 2026-10: previdência dentro de uma corretora não soma duas vezes na prévia
         if(item.dentroDeOutraConta === undefined) item.dentroDeOutraConta = 'nao_sei';
         sub.appendChild(segmentado({label:'Este saldo já está dentro do valor de outra conta acima', valor:item.dentroDeOutraConta, novo:true,
           opcoes:SIM_NAO_SEI,
@@ -1185,7 +1126,6 @@ function montarApp(){
         const sub = document.createElement('div'); sub.className='sub-cond';
         sub.appendChild(campoTexto({label:'Saldo devedor', money:true, valor:item.saldoDevedor, onInput:v=>item.saldoDevedor=v}));
         sub.appendChild(campoTexto({label:'Parcela mensal', money:true, valor:item.parcela, onInput:v=>item.parcela=v}));
-        // 2026-10: taxa, prazo e sistema do contrato (SPEC §22.2: a dívida amortiza pelo contrato)
         const rf = document.createElement('div'); rf.className='row2';
         rf.appendChild(campoTexto({label:'Taxa do contrato (% ao ano)', decimal:true, valor:item.taxaContrato, novo:true,
           hint:'como está no contrato, ex: 9,5', onInput:v=>item.taxaContrato=v}));
@@ -1200,7 +1140,6 @@ function montarApp(){
         sub.appendChild(notaF);
         box.appendChild(sub);
       }
-      // 2026-10: aluguel recebido
       box.appendChild(segmentado({label:'Você recebe aluguel deste imóvel', valor:item.alugado||'nao_sei', novo:true,
         opcoes:SIM_NAO_SEI, onInput:v=>{ item.alugado=v; renderImoveis(); mudou(); }}));
       if(item.alugado==='sim'){
@@ -1232,7 +1171,6 @@ function montarApp(){
         opcoes:[{v:'sim',txt:'Sim'},{v:'nao',txt:'Não', cls:'no'},{v:'nao_sei',txt:'Não sei', cls:'dunno'}],
         hint:'procuração assinada pela empresa, para alguém seguir assinando por ela',
         onInput:v=>estado.empresa.procuracaoSociedade=v}));
-      // 2026-10: empresa como nó com fluxo (SPEC §22.11)
       const rE = document.createElement('div'); rE.className='row2';
       rE.appendChild(campoTexto({label:'Valor de mercado da sua parte', money:true, valor:estado.empresa.valorMercado, novo:true,
         hint:'quanto você receberia vendendo a sua participação hoje; se não souber, deixe em branco', onInput:v=>estado.empresa.valorMercado=v}));
@@ -1278,7 +1216,6 @@ function montarApp(){
     });
   }
 
-  /* -------- 5. Os pilares -------- */
   const PILARES = [
     {k:'dividasCaras',  nome:'Dívidas caras quitadas'},
     {k:'reserva',       nome:'Reserva de emergência', extra:'meses'},
@@ -1289,7 +1226,6 @@ function montarApp(){
     {k:'internacional', nome:'Investimento fora do Brasil'},
     {k:'offshore',      nome:'Estrutura offshore'}
   ];
-  /* -------- 5. Proteção e liquidez (versão 2026-10, SPEC §22.5 e §22.16) -------- */
   bloco(5,'Proteção e liquidez','Apólices, cuidados de longa duração e de onde tirar dinheiro primeiro', body=>{
     const introP = document.createElement('div'); introP.className='arvore-legenda';
     introP.textContent = 'Uma apólice por cartão: seguro de vida, invalidez, saúde, residencial. Preencha o que souber; o que faltar a gente confirma junto depois.';
@@ -1363,7 +1299,6 @@ function montarApp(){
     const hint = document.createElement('div'); hint.className='arvore-legenda';
     hint.innerHTML = 'Toque em uma opção por pilar. O que ficar em <b style="color:var(--warn)">não sei</b> vira uma interrogação âmbar no seu desenho, e a gente confirma junto depois.';
     body.appendChild(hint);
-    // apólice já listada na seção 5 responde por estes três pilares: basta marcar Tenho
     const JA_NA_SECAO_5 = ['seguroVida','invalidez','saude'];
     PILARES.forEach(p=>{
       body.appendChild(segmentado({label:p.nome, valor:estado.pilares[p.k],
@@ -1395,7 +1330,6 @@ function montarApp(){
     }
   }
 
-  /* -------- 6. Sucessão -------- */
   const SUCESSAO = [
     {k:'testamento', q:'Tem testamento?',                                   chip:'Testamento'},
     {k:'inventario', q:'Algum inventário em andamento na família?',         chip:'Inventário na família'},
@@ -1417,7 +1351,6 @@ function montarApp(){
     renderSucessaoExtra();
     renderDoacoesFeitas();
 
-    // 2026-10: o que falta para a conta de sucessão por herdeiro (SPEC §22.9)
     body.appendChild(tituloNovo('Mais alguns dados para a conta de sucessão'));
     body.appendChild(segmentado({label:'Seus pais estão vivos hoje', valor:estado.sucessaoExtra.ascendentesVivos, opcoes:SIM_NAO_SEI,
       hint:'quando não há filhos, os pais entram na partilha junto com o cônjuge',
@@ -1433,7 +1366,6 @@ function montarApp(){
     nota.textContent = 'Nada disso muda o plano sozinho; muda a conversa que temos primeiro.';
     body.appendChild(nota);
   });
-  // a pergunta do pacto só vale para casado ou separado de fato, fora da comunhão parcial (regime legal)
   function pactoSeAplica(){
     const ec = estado.familia.estadoCivil;
     return (ec==='Casado(a)' || ec==='Separado(a) de fato, sem divórcio averbado') && estado.familia.regimeBens!=='Comunhão parcial';
@@ -1472,7 +1404,6 @@ function montarApp(){
     add.addEventListener('click', ()=>{ estado.sucessaoExtra.doacoesFeitas.push({paraQuem:'',quando:'',valor:null,adiantamentoLegitima:'nao_sei'}); renderDoacoesFeitas(); mudou(); });
     c.appendChild(add);
   }
-  // legado só existe em testamento: a pergunta aparece para quem respondeu que tem um
   function renderBlocoLegado(){
     const c = $('#blocoLegado'); if(!c) return; c.innerHTML='';
     if(estado.sucessao.testamento!=='sim') return;
@@ -1517,7 +1448,6 @@ function montarApp(){
     });
   }
 
-  /* -------- 7. Prévia da árvore -------- */
   bloco(8,'A prévia do seu patrimônio','O desenho que se redesenha ao vivo', body=>{
     const leg = document.createElement('p'); leg.className='arvore-legenda';
     leg.innerHTML = 'É assim que o seu patrimônio está desenhado agora. Ele se atualiza a cada campo que você confirma acima.';
@@ -1532,19 +1462,16 @@ function montarApp(){
     const ex = {liquidez:0, previdencia:0, previdenciaDentro:0};
     estado.contas.forEach(c=>{
       const alvo = c.custodia==='Exterior'?ex:br;
-      // 2026-10: previdência já contada dentro de outra conta aparece, mas não soma duas vezes
       if(c.tipo==='previdência' && c.dentroDeOutraConta==='sim') alvo.previdenciaDentro += c.valor||0;
       else if(c.tipo==='previdência') alvo.previdencia += c.valor||0; else alvo.liquidez += c.valor||0;
     });
     estado.imoveis.forEach(im=>{ br.imob += im.valor||0; if(im.temFinanciamento) br.financiamento += im.saldoDevedor||0; });
-    // 2026-10: a folha Empresa usa o valor de mercado quando existe (SPEC §22.11)
     if(estado.empresa.tem) br.empresa += (estado.empresa.valorMercado>0 ? estado.empresa.valorMercado : (estado.empresa.valor||0));
     estado.dividas.forEach(d=> br.dividaSolta += d.saldo||0);
     const imobLiq = br.imob - br.financiamento;
     const bruto = br.liquidez+br.previdencia+br.imob+br.empresa + ex.liquidez+ex.previdencia;
     const dividaTotal = br.financiamento + br.dividaSolta;
     const liquido = bruto - dividaTotal;
-    // fora da soma: bens de valor e previdência já contada em outra conta
     const bensForaDaSoma = (estado.bensDeValor||[]).reduce((t,b)=> t + (b.valorEstimado||0), 0);
     const prevForaDaSoma = br.previdenciaDentro + ex.previdenciaDentro;
     return {br, ex, imobLiq, bruto, dividaTotal, liquido, bensForaDaSoma, prevForaDaSoma};
@@ -1593,7 +1520,6 @@ function montarApp(){
     }
   }
 
-  /* -------- 8. Envio -------- */
   bloco(9,'Enviar a atualização','Um toque, direto por aqui', body=>{
     const instr = document.createElement('div'); instr.className='instr';
     instr.innerHTML = 'Confirme abaixo e envie. Os dados vão direto e com segurança para o seu plano.';
@@ -1621,11 +1547,8 @@ function montarApp(){
 
     function montarPayload(){
       const a = calcArvore();
-      // 2026-10 (19/10): data LOCAL; toISOString() da o dia em UTC e, depois das 21h em Brasilia,
-      // ja e o dia seguinte (somava um ano a idade de quem envia na vespera do aniversario)
       const n_ = new Date();
       const hoje = n_.getFullYear() + '-' + String(n_.getMonth()+1).padStart(2,'0') + '-' + String(n_.getDate()).padStart(2,'0');
-      // 2026-09: a lista estruturada sai sempre do mesmo texto livre, para as duas nunca discordarem
       estado.familia.dependentesIdades = idadesDeclaradas(estado.familia.idadesDependentes);
       estado.familia.dataNascimentoIso = dataNascimentoIso(estado.familia.dataNascimento);
       return {
@@ -1656,7 +1579,6 @@ function montarApp(){
           doacao_planejada: estado.sucessao.doacaoPlanejada,
           heranca_esperada: estado.sucessao.herancaEsperada,
           notas: estado.sucessao.notas,
-          // 2026-10 (SPEC §22.9)
           ascendentes_vivos: estado.sucessaoExtra.ascendentesVivos || 'nao_sei',
           regime_formalizado_pacto: pactoSeAplica() ? (estado.sucessaoExtra.regimeFormalizadoPacto || 'nao_sei') : 'nao_sei',
           doacoes_feitas: doacoesFeitasPayload(),
@@ -1675,7 +1597,6 @@ function montarApp(){
                                     nota: 'aparece na prévia, não entra no total' } }
         },
         pilares: estado.pilares,
-        // 2026-10 (SPEC §22.5 e §22.16): proteção e preferências declaradas
         protecao: {
           apolices: apolicesPayload(),
           cuidados_longa_duracao: {
@@ -1752,12 +1673,10 @@ function montarApp(){
     });
   }, false);
 
-  /* -------- init -------- */
   desenharArvore();
   atualizarProgresso();
 }
 
-/* -------- disparo -------- */
 validarTokenEIniciar();
 </script>
 </body>

@@ -15,29 +15,7 @@ MSG_OK = ("Falta um passo. Mandei um e-mail para você confirmar a inscrição. 
           "em alguns minutos, olhe a pasta de spam ou de promoções.")
 MSG_ERRO = "Não consegui registrar agora. Tente de novo em alguns minutos."
 
-CSS = """
-.insc{ background:linear-gradient(150deg,#15402c,#0a1914); color:#fff; border-radius:6px;
-  padding:clamp(26px,4vw,40px); position:relative; }
-.insc .insc-k{ font-size:.72rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#3ecf8e; margin:0 0 10px; }
-.insc h3{ font-family:var(--serif); font-size:clamp(1.3rem,2.4vw,1.7rem); font-weight:600; color:#fff; line-height:1.25; margin:0 0 10px; }
-.insc .insc-ap{ color:rgba(255,255,255,.78); margin:0 0 20px; }
-.insc form{ display:flex; flex-wrap:wrap; gap:10px; margin:0; }
-.insc input[type=email]{ flex:1 1 220px; min-width:0; font:inherit; font-size:1rem; color:#fff;
-  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.28); border-radius:6px; padding:14px 16px; }
-.insc input[type=email]::placeholder{ color:rgba(255,255,255,.62); }
-.insc input[type=email]:focus{ outline:2px solid #3ecf8e; outline-offset:1px; }
-.insc button{ font-family:var(--sans); font-weight:600; font-size:1rem; color:#062015; background:#3ecf8e;
-  border:0; border-radius:6px; padding:14px 22px; cursor:pointer; }
-.insc button:hover{ background:#4ad998; }
-.insc button[disabled]{ opacity:.6; cursor:wait; }
-.insc .insc-hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-.insc .insc-sr{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
-.insc .insc-micro{ margin:14px 0 0; font-size:.84rem; line-height:1.5; color:rgba(255,255,255,.78); }
-.insc .insc-micro a{ color:#3ecf8e; text-decoration:underline; text-underline-offset:2px; }
-.insc .insc-ret{ margin:14px 0 0; font-size:.98rem; line-height:1.5; color:#fff; }
-.insc .insc-ret:empty{ display:none; }
-.insc .insc-ret.err{ color:#ffc9bb; }
-"""
+CSS = ""  # o estilo mora no site (paginas-fonte/extra.css)
 
 JS = """<script>
 (function(){
@@ -53,7 +31,7 @@ JS = """<script>
                              site:(f.querySelector('.insc-hp')||{}).value||''})})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(){
-        f.style.display='none'; ret.textContent=OK;
+        f.parentNode.classList.add('ok'); ret.textContent=OK;
         try{ if(window.gtag) gtag('event','inscricao_cartas',{origem:f.getAttribute('data-origem')}); }catch(e){}
       })
       .catch(function(){ bt.disabled=false; ret.className='insc-ret err'; ret.textContent=ERRO; });
@@ -71,12 +49,13 @@ def js() -> str:
 
 def bloco(origem: str, kicker: str, titulo: str, apoio: str = "", uid: str = "1") -> str:
     ap = f'<p class="insc-ap">{html.escape(apoio)}</p>' if apoio else ""
+    kk = f'<p class="insc-k">{html.escape(kicker)}</p>' if kicker else ""
     o = html.escape(origem, quote=True)
     return f"""<div class="insc" id="receber">
-  <p class="insc-k">{html.escape(kicker)}</p>
+  {kk}
   <h3>{html.escape(titulo)}</h3>
   {ap}
-  <form class="insc-f" data-origem="{o}" novalidate>
+  <form class="insc-f" data-origem="{o}" method="post" novalidate>
     <label class="insc-sr" for="insc-email-{uid}">Seu e-mail</label>
     <input id="insc-email-{uid}" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Seu e-mail" required>
     <input class="insc-hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">

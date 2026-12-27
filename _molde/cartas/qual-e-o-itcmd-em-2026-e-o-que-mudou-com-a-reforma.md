@@ -2,7 +2,7 @@
 titulo: Qual é o ITCMD em 2026 e o que mudou com a reforma tributária?
 slug: qual-e-o-itcmd-em-2026-e-o-que-mudou-com-a-reforma
 descricao: O teto do ITCMD segue em 8% (Resolução do Senado 9/1992; LC 227/2026, art. 156). A reforma tornou o imposto progressivo, e as faixas são lei de cada estado.
-tema: Impostos
+tema: Tributação
 publicado: 2026-10-08
 atualizado: 2026-10-08
 resumo: Os 16% que circulam são projeto. O que a reforma mudou de fato foi a forma de cobrar, e isso pesa para quem pensa em doar em vida.

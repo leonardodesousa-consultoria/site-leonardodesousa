@@ -125,6 +125,14 @@ RewriteRule ^ / [R=301,L]
 RewriteRule ^politica-privacidade/?$ /privacidade [R=301,L]
 RewriteRule ^blog/?$ /cartas [R=301,L]
 RewriteRule ^checkup-patrimonial/?$ /conversa [R=301,L]
+# 27/12/2026: o plano de exemplo passou a se chamar pela família
+RewriteRule ^plano-exemplo/?$ /familia-arantes [R=301,L]
+RewriteRule ^analise(\.html)?/?$ /conversa [R=301,L]
+RewriteRule ^live(\.html)?/?$ /previdencia-e-sucessao [R=301,L]
+# a confirmação do guia saiu do site; o ? no fim tira da URL o identificador que vem do e-mail
+RewriteRule ^guia-escolha(\.html)?/?$ /conversa? [R=302,L]
+# o Raio-X pode voltar, por isso 302; /raio-x/pdf/..., acima, continua servindo os PDFs já enviados
+RewriteRule ^raio-x(\.html)?/?$ /conversa [R=302,L]
 
 # 2) Redireciona /pagina.html -> /pagina (URL limpa, preserva SEO com 301)
 # Cartas: /cartas é a página índice (cartas.html) e /cartas/<slug> é a carta.
